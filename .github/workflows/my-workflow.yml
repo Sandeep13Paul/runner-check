@@ -1,0 +1,23 @@
+name: Self-Hosted Runner Test
+
+on:
+  push:
+    branches:
+      - main   # change this if your default branch is 'master'
+
+jobs:
+  test-runner:
+    runs-on: self-hosted
+    steps:
+      - name: Print runner info
+        run: |
+          echo "✅ Workflow is running on a self-hosted runner!"
+          echo "Runner name: $RUNNER_NAME"
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner Arch: $RUNNER_ARCH"
+
+      - name: Check working directory
+        run: pwd
+
+      - name: List files
+        run: ls -la
